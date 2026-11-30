@@ -1,0 +1,4 @@
+records=256
+workers=1,4
+batch=8,32
+capacity=2

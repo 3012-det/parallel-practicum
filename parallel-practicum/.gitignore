@@ -1,0 +1,8 @@
+/build/
+/runs/
+/practicum-results.tar.gz
+/practicum-results.rar
+/CMakeUserPresets.json
+*.user
+*.swp
+__pycache__/

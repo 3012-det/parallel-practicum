@@ -1,0 +1,7 @@
+vertices=48
+edges_per_vertex=6
+threads=1,4
+repeats=1
+queue_capacity=2
+negative=1
+seed=2026

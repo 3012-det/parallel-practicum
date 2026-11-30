@@ -1,0 +1,87 @@
+{
+  "paths_quick": {
+    "run": "20261124T080917Z_KVaVl1",
+    "module": "paths",
+    "command": "bench all --case quick",
+    "files": {
+      "paths.csv": "fe8341c95930956655391bd102ffbc6fb411ad7539bed9e83ff25dade7e4caf4",
+      "scenario.case": "f720b4acd216c65e51f60a82eec2dcdaa478a2c00450918b1305f3a28d60d78a"
+    }
+  },
+  "network_quick": {
+    "run": "20261124T080917Z_KVaVl1",
+    "module": "network",
+    "command": "bench all --case quick",
+    "files": {
+      "network.csv": "22e25c9d749b69d5f2a7102675befe14ac4fc7d3afde4c7415d5b0e33a067171",
+      "workers.csv": "38a51c69e1349b3bb1cd1f73c3fa346f8dac1c8eadf063e246754cdfc74df63c",
+      "scenario.case": "5eccb1df176a523002d69905f812f094331788916547197f31a49f42b0b29712"
+    }
+  },
+  "poisson_quick": {
+    "run": "20261124T080917Z_KVaVl1",
+    "module": "poisson",
+    "command": "bench all --case quick",
+    "files": {
+      "scenario.case": "70c40cb3a39d1c99862f36b88dd1a238e974429b483f2c078d13e3471ddfce05",
+      "poisson.csv": "d6f9a7091cd986b695f09e8f5f1ace1ad248b558b5dbd0636ea0bcfa39da5f78"
+    }
+  },
+  "poisson_scaling": {
+    "run": "20261124T081222Z_iGzJyx",
+    "module": "poisson",
+    "command": "bench 1 --case scaling",
+    "files": {
+      "scenario.case": "b7bdac2fd5ccbf5bf0a221e27416c9d2c424dc5e75111f951c6f710b836ea8c2",
+      "poisson.csv": "7658b9a493a462cb56a35af54c302a05759493df9d0047bb8489c05c2096995c"
+    }
+  },
+  "poisson_convergence": {
+    "run": "20261124T081340Z_Q3Fgns",
+    "module": "poisson",
+    "command": "bench 1 --case convergence",
+    "files": {
+      "scenario.case": "dd3a70e903a2a936276ce95642fce6d3c077e9931ac70b268f31628f3135c4ea",
+      "poisson.csv": "03dfe0b97bcb00a8bb88447adf15d9eeb9121049453c8efc3d0c9f7fda5a7c76"
+    }
+  },
+  "paths_sizes": {
+    "run": "20261124T081343Z_Fw2Zau",
+    "module": "paths",
+    "command": "bench 2 --case graph_sizes",
+    "files": {
+      "paths.csv": "4b3c7a44b12fcb45ac533c7dc43ca887e3ae3802a233c084d631d26fa7adfc9e",
+      "scenario.case": "0de7b45ac4b6d7f42830fc328d46146e7b4d89033eb98e678806db3e19f7785b"
+    }
+  },
+  "network_batches": {
+    "run": "20261124T081347Z_icU6xt",
+    "module": "network",
+    "command": "bench 3 --case batches",
+    "files": {
+      "network.csv": "93212fc5c7f13b4038448d747843a9ae97b9b7e673818c994381c47b7f5423d1",
+      "workers.csv": "1620177f3ea8f881c6fdf584d178fd6bcdcd2bc740a8b84f0da3966ca8f97896",
+      "scenario.case": "9174c9fd4a13edd0f19a965a0de4f63bb81fe54caf1be138abfb8137c5ea5636"
+    }
+  },
+  "network_slow": {
+    "run": "20261124T081347Z_nx0WIk",
+    "module": "network",
+    "command": "bench 3 --case slow_network",
+    "files": {
+      "network.csv": "6751f5bd354fb594a73a287e12fca767280a77844461648b6ff5d2322e6c9dd1",
+      "workers.csv": "969f6688cb78ec2b53d2268cd6f87138d3acf4ed5d0e936e47ae4b9becc0e906",
+      "scenario.case": "f44e5a091dce7fda2c3dc4b5fb100bea8f0fa0ab99b47bb2548ce80d8b7cba16"
+    }
+  },
+  "network_compute": {
+    "run": "20261124T081348Z_ORT4fb",
+    "module": "network",
+    "command": "bench 3 --case compute_heavy",
+    "files": {
+      "network.csv": "d59c598c28e6a28ce98173be011d07bc9dab6b6c58198f3173830f3966ca8dbe",
+      "workers.csv": "8807853638d420a31fb2084ebf9844595189209ddf4c61be304214dd8133e809",
+      "scenario.case": "0b54546ed4d6fb74bbdec9c7d0aed787fd326119c8358baa30ab18e8351f79e7"
+    }
+  }
+}

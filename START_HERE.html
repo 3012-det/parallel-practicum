@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Вычислительный практикум: запуск и работа</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>body{max-width:900px;margin:40px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fff}h1,h2,h3{line-height:1.25}h1{margin-top:2em}pre{padding:14px;overflow:auto;background:#f4f4f4}code{font-size:.9em}a{color:#195587}table{border-collapse:collapse}td,th{padding:5px 10px;border:1px solid #aaa}nav{padding:14px 20px;background:#f8f8f8}img{max-width:100%}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Вычислительный практикум: запуск и работа</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#вычислительный-практикум"
+id="toc-вычислительный-практикум">Вычислительный практикум</a>
+<ul>
+<li><a href="#быстрый-запуск-в-ubuntu-или-wsl"
+id="toc-быстрый-запуск-в-ubuntu-или-wsl">Быстрый запуск в Ubuntu или
+WSL</a></li>
+<li><a href="#что-открыть-дальше" id="toc-что-открыть-дальше">Что
+открыть дальше</a></li>
+<li><a href="#основные-команды" id="toc-основные-команды">Основные
+команды</a></li>
+<li><a href="#стиль" id="toc-стиль">Стиль</a></li>
+<li><a href="#проверки-и-ограничения"
+id="toc-проверки-и-ограничения">Проверки и ограничения</a></li>
+<li><a href="#источники" id="toc-источники">Источники</a></li>
+</ul></li>
+<li><a href="#как-устроен-стенд" id="toc-как-устроен-стенд">Как устроен
+стенд</a>
+<ul>
+<li><a href="#один-проход-от-исходника-до-результата"
+id="toc-один-проход-от-исходника-до-результата">Один проход от исходника
+до результата</a></li>
+<li><a href="#сборка-без-скрипта" id="toc-сборка-без-скрипта">Сборка без
+скрипта</a></li>
+<li><a href="#почему-тесты-отдельно-от-экспериментов"
+id="toc-почему-тесты-отдельно-от-экспериментов">Почему тесты отдельно от
+экспериментов</a></li>
+<li><a href="#наблюдатель-событий"
+id="toc-наблюдатель-событий">Наблюдатель событий</a></li>
+<li><a href="#память-и-параллелизм" id="toc-память-и-параллелизм">Память
+и параллелизм</a></li>
+<li><a href="#как-добавить-следующую-лабораторную"
+id="toc-как-добавить-следующую-лабораторную">Как добавить следующую
+лабораторную</a></li>
+<li><a href="#что-сохраняется" id="toc-что-сохраняется">Что
+сохраняется</a></li>
+</ul></li>
+<li><a href="#понимание-заданий" id="toc-понимание-заданий">Понимание
+заданий</a>
+<ul>
+<li><a href="#задача-пуассона" id="toc-задача-пуассона">Задача
+Пуассона</a></li>
+<li><a href="#кратчайшие-пути" id="toc-кратчайшие-пути">Кратчайшие
+пути</a></li>
+<li><a href="#менеджер-и-вычислители"
+id="toc-менеджер-и-вычислители">Менеджер и вычислители</a></li>
+</ul></li>
+<li><a href="#эксперименты-и-результаты"
+id="toc-эксперименты-и-результаты">Эксперименты и результаты</a>
+<ul>
+<li><a href="#формат-сценария" id="toc-формат-сценария">Формат
+сценария</a></li>
+<li><a href="#первая-работа" id="toc-первая-работа">Первая
+работа</a></li>
+<li><a href="#вторая-работа" id="toc-вторая-работа">Вторая
+работа</a></li>
+<li><a href="#третья-работа" id="toc-третья-работа">Третья
+работа</a></li>
+<li><a href="#чего-не-следует-заключать"
+id="toc-чего-не-следует-заключать">Чего не следует заключать</a></li>
+</ul></li>
+<li><a href="#git-и-открытый-репозиторий-github"
+id="toc-git-и-открытый-репозиторий-github">Git и открытый репозиторий
+GitHub</a>
+<ul>
+<li><a href="#первый-запуск-git" id="toc-первый-запуск-git">Первый
+запуск Git</a></li>
+<li><a href="#создать-репозиторий-через-github-cli"
+id="toc-создать-репозиторий-через-github-cli">Создать репозиторий через
+GitHub CLI</a></li>
+<li><a href="#если-репозиторий-создан-на-сайте"
+id="toc-если-репозиторий-создан-на-сайте">Если репозиторий создан на
+сайте</a></li>
+<li><a href="#обычная-работа" id="toc-обычная-работа">Обычная
+работа</a></li>
+<li><a href="#изменения-в-отдельной-ветке"
+id="toc-изменения-в-отдельной-ветке">Изменения в отдельной
+ветке</a></li>
+<li><a href="#новый-компьютер-и-просмотр-истории"
+id="toc-новый-компьютер-и-просмотр-истории">Новый компьютер и просмотр
+истории</a></li>
+<li><a href="#автоматические-проверки"
+id="toc-автоматические-проверки">Автоматические проверки</a></li>
+<li><a href="#сохранить-выбранные-результаты"
+id="toc-сохранить-выбранные-результаты">Сохранить выбранные
+результаты</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="вычислительный-практикум">Вычислительный практикум</h1>
+<p>Три лабораторные на C++17: задача Пуассона, кратчайшие пути с
+параллельной записью и модель сети с менеджером и вычислителями. У
+каждой работы свои методы и сценарии, общий стенд собирает проект,
+запускает проверки и сохраняет опыты.</p>
+<h2 id="быстрый-запуск-в-ubuntu-или-wsl">Быстрый запуск в Ubuntu или
+WSL</h2>
+<p>Распакуйте проект в новую папку
+<code>~/projects/parallel-practicum</code>. Из терминала Ubuntu можно
+открыть её командой <code>explorer.exe .</code> и скопировать туда
+содержимое архива через Проводник Windows. Старый
+<code>gergel-lab</code> оставьте отдельно.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projects/parallel-practicum</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">explorer.exe</span> .</span></code></pre></div>
+<p>В этой папке после копирования должны лежать <code>lab</code>,
+<code>CMakeLists.txt</code> и <code>src/</code>.
+<code>START_HERE.html</code> можно открыть обычным браузером: это
+инструкция без подключения к сети.</p>
+<p>Один раз установите инструменты:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> build-essential cmake git python3</span></code></pre></div>
+<p>Нужны CMake не ниже 3.21 и компилятор с C++17/OpenMP. Ninja не
+требуется. doctest 2.4.12 уже включён в <code>third_party</code>; сборка
+не скачивает зависимости.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 1 <span class="at">--case</span> small</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 3 <span class="at">--case</span> small</span></code></pre></div>
+<p>Все три коротких эксперимента:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench all <span class="at">--case</span> quick</span></code></pre></div>
+<p>Параметры меняются в <code>cases/</code>, исходники для этого менять
+не нужно. Каждый запуск получает собственную папку <code>runs/</code>.
+Не запускайте опыты на скорость одновременно с другими тяжёлыми
+задачами. При успешном завершении рядом с CSV автоматически появляется
+<code>summary.md</code>.</p>
+<h2 id="что-открыть-дальше">Что открыть дальше</h2>
+<ul>
+<li><a href="docs/environment.md">Как устроен стенд</a>.</li>
+<li><a href="docs/understanding.md">Как понимать три работы</a>.</li>
+<li><a href="docs/experiments.md">Сценарии и смысл столбцов</a>.</li>
+<li><a href="docs/git.md">Создание репозитория и команды Git</a>.</li>
+<li><a href="reports/">Отчёты</a> и <a href="examples/">проверенные
+примеры результатов</a>.</li>
+</ul>
+<h2 id="основные-команды">Основные команды</h2>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab build</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/summary.py runs/имя_опыта</span></code></pre></div>
+<p>Графы записываются в CSV с расстояниями и маршрутами. У
+<code>paths</code> режимы <code>none</code>, <code>sync</code>,
+<code>async</code> означают отсутствие записи, запись рабочими потоками
+под общей блокировкой и запись отдельным потоком через ограниченную
+очередь.</p>
+<p>У <code>poisson</code> основной критерий остановки — невязка,
+<code>stop=change</code> включает критерий изменения из учебника.
+<code>async</code> соответствует алгоритму 6.3 с атомарными чтениями и
+записями сетки. Порядок обновлений асинхронный.</p>
+<p>В <code>network</code> время модельное. Число вычислителей в модели
+не равно числу потоков процесса; реальных сетевых соединений не
+создаётся.</p>
+<h2 id="стиль">Стиль</h2>
+<p>Функции и переменные — <code>snake_case</code>, типы —
+<code>PascalCase</code>, скобки — Allman, 4 пробела. Интерфейсы в
+<code>.h</code>, реализация в <code>.cpp</code>. Комментарии объясняют
+формулу, ограничение или синхронизацию. <code>.clang-format</code> взят
+из согласованного стиля; неподдерживаемый ключ
+<code>AlignAfterOperator</code> заменён на
+<code>AlignOperands</code>.</p>
+<h2 id="проверки-и-ограничения">Проверки и ограничения</h2>
+<p>Проверки включают независимый алгоритм Флойда, восстановление
+маршрутов, точные решения Пуассона, порядок по шагу, отмену очереди при
+ошибке записи, сохранность пакетов и баланс времени модели сети. Они не
+доказывают отсутствие всех возможных ошибок на произвольных входах.</p>
+<p>Санитайзеры используются отдельно от измерений. Если LeakSanitizer
+сообщает, что среда не поддерживает его работу (например, под ptrace),
+можно отдельно проверить ASan/UBSan:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">ASAN_OPTIONS</span><span class="op">=</span>detect_leaks=0 <span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span></code></pre></div>
+<p>Это отключает только поиск утечек; такой запуск нельзя называть
+проверкой утечек. Профиль по умолчанию поиск утечек не отключает.
+ASan/UBSan не заменяют проверку гонок.</p>
+<h2 id="источники">Источники</h2>
+<p>Гергель В. П., Стронгин Р. Г. Основы параллельных вычислений для
+многопроцессорных вычислительных систем. Издание 2-е, глава 6, алгоритмы
+6.1 и 6.3.</p>
+<p>Козинов Е. А., Сиднев А. А. Параллельные численные методы.
+Лабораторная работа № 6 «Поиск путей на графе». Нижний Новгород, 2011,
+раздел 5. Алгоритм Джонсона перенесён на современные потоки C++; старый
+Cilk не используется.</p>
+<p>doctest 2.4.12: https://github.com/doctest/doctest/tree/v2.4.12,
+лицензия сохранена рядом с заголовочным файлом.</p>
+<h1 id="как-устроен-стенд">Как устроен стенд</h1>
+<p>Стенд — это соглашение о запуске и небольшой общий код вокруг
+методов. Ubuntu исполняет программы, компилятор переводит C++ в машинный
+код, CMake описывает сборку, CTest запускает проверки. Сценарии и
+результаты связывают эти инструменты в воспроизводимый опыт.</p>
+<h2 id="один-проход-от-исходника-до-результата">Один проход от исходника
+до результата</h2>
+<ol type="1">
+<li>Изменяется метод в <code>src/</code> или сценарий в
+<code>cases/</code>.</li>
+<li><code>bash ./lab check</code> пересобирает изменённые файлы и
+запускает тесты.</li>
+<li><code>bash ./lab bench ...</code> собирает измерительную версию и
+выполняет сценарий.</li>
+<li>Параметры, исходные измерения и сведения о сборке остаются в
+<code>runs/</code>.</li>
+<li>По CSV автоматически формируется <code>summary.md</code>; выводы
+проверяются по исходным строкам.</li>
+</ol>
+<p><code>lab</code> — короткий Bash-скрипт, а не новая система сборки.
+Алгоритмы, очереди, разбор сценариев, измерения и моделирование написаны
+на C++. Необязательная сводка <code>tools/summary.py</code> использует
+только стандартный Python.</p>
+<h2 id="сборка-без-скрипта">Сборка без скрипта</h2>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release <span class="at">--parallel</span> 4</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctest</span> <span class="at">--preset</span> release</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./build/release/practicum_run</span> run 1 <span class="at">--case</span> small <span class="at">--out</span> runs/manual-01</span></code></pre></div>
+<p>При прямом запуске каталог должен быть новым: программа не
+перезаписывает существующие CSV и сохранённый сценарий. Скрипт создаёт
+уникальный каталог сам. Настройки <code>release</code>,
+<code>debug</code>, <code>sanitize</code> находятся в
+<code>CMakePresets.json</code>.</p>
+<h2 id="почему-тесты-отдельно-от-экспериментов">Почему тесты отдельно от
+экспериментов</h2>
+<p>doctest сообщает, какая проверка нарушена. CTest управляет запуском
+тестового процесса и ограничивает его время. Например, очередь
+проверяется на потерю значений нескольких производителей, а Джонсон —
+сравнением с другим методом. Зелёный результат означает прохождение этих
+проверок, а не доказательство корректности для всех возможных
+условий.</p>
+<p>Эксперимент меняет параметры и сохраняет измерения, включая неудобные
+для метода результаты. При поиске путей потоков может стать больше, а
+полное время увеличиться из-за диска. Это содержательный результат, а не
+ошибка теста.</p>
+<h2 id="наблюдатель-событий">Наблюдатель событий</h2>
+<p><code>Observer</code> — необязательная функция с аргументом
+<code>Event</code>. Поля события: название, номер вычислителя, номер
+объекта, время и контекст опыта. Например, <code>source_ready</code>
+означает завершение поиска из одной вершины, а
+<code>source_written</code> — передачу готового блока потоку вывода и
+его flush.</p>
+<p>В графовом модуле вызовы наблюдателя сериализуются отдельным mutex.
+Функция наблюдателя должна быстро возвращать управление: она вызывается
+в потоке-источнике события. Если нужна длительная обработка, событие
+передаётся в отдельную очередь. Исключения наблюдателя в графовом модуле
+отменяют опыт так же, как ошибка записи.</p>
+<p><code>--trace</code> сохраняет события в <code>events.csv</code>.
+Контекст отличает режимы и повторы. Времена событий относительны началу
+соответствующего расчёта, а в сети являются модельными. Отсутствие
+событий в обычном запуске сокращает накладные расходы. Время трассировки
+входит во время запуска, поэтому опыты с <code>--trace</code> нельзя
+смешивать с обычными замерами в одной таблице ускорения.</p>
+<h2 id="память-и-параллелизм">Память и параллелизм</h2>
+<p>Контейнеры владеют памятью; поток записи получает готовые данные
+через перемещение, а не ссылку на изменяемый буфер вычислителя. Очередь
+ограничена числом готовых блоков. Ещё до одного блока может находиться у
+каждого производителя и один — у писателя: ограничение очереди не
+ограничивает всю память процесса одной только её вместимостью.</p>
+<p>AddressSanitizer и UndefinedBehaviorSanitizer инструментируют
+исполняемый код. Они обнаруживают некоторые ошибки на пройденных путях
+исполнения. Перехватывать глобальный <code>new</code> для всего проекта
+не требуется: такой перехват легко нарушает выравнивание,
+многопоточность и работу библиотек. Размер очереди и объём сохраняемых
+результатов учитываются собственными метриками.</p>
+<h2 id="как-добавить-следующую-лабораторную">Как добавить следующую
+лабораторную</h2>
+<p>Написать функцию метода с явными параметрами и возвращаемым
+результатом. Если нужны события — принять <code>Observer</code>.
+Зарегистрировать файл в CMake, добавить небольшие проверки независимого
+свойства и сценарий. Подключить запуск в
+<code>apps/practicum.cpp</code>. Иерархия виртуальных классов для этого
+не нужна.</p>
+<h2 id="что-сохраняется">Что сохраняется</h2>
+<p><code>scenario.case</code> содержит фактически прочитанный сценарий;
+CSV — каждый повтор. <code>meta.txt</code> содержит команду, профиль,
+компилятор, ОС, доступную информацию CPU, настройки OpenMP, состояние
+Git и SHA-256 исполняемого файла. Сохраняются также CMake cache, presets
+и код завершения процесса. Полные пути внутри cache относятся к
+компьютеру, где выполнен опыт.</p>
+<p>История Git и сценарий позволяют восстановить исходники и условия;
+состояние dirty означает, что для строгого воспроизведения нужно также
+сохранить незакоммиченные изменения. Лучше коммитить код перед серией
+измерений.</p>
+<h1 id="понимание-заданий">Понимание заданий</h1>
+<h2 id="задача-пуассона">Задача Пуассона</h2>
+<p>Непрерывная область заменяется таблицей значений. В каждой внутренней
+точке уравнение связывает значение с четырьмя соседями. При нулевой
+правой части пересчёт — среднее четырёх соседних значений. Границы
+задаются отдельно.</p>
+<p>6.1 обходит точки последовательно и сразу использует уже обновлённых
+соседей. 6.3 распределяет строки между потоками и сводит максимум
+изменения один раз после строки. В нашем коде конкурентные обращения к
+элементам сетки атомарны. Это исправление гонки исходного псевдокода, а
+не переход к двухцветному методу.</p>
+<p>Четыре соседа всё равно читаются в разные моменты. Поэтому порядок
+обновлений и число проходов у async могут меняться. Совпадение последних
+разрядов с последовательной версией не требуется; проверяются уравнение
+и ошибка.</p>
+<p>Изменение — насколько ответ сдвинулся за проход. Невязка — насколько
+он удовлетворяет дискретному уравнению. Ошибка — отличие от известного
+решения. Малое изменение не гарантирует такую же малую ошибку. Для
+сравнения времени задан общий порог невязки. Её проверка выполняется
+после каждого прохода одним управляющим потоком и входит во время обеих
+версий.</p>
+<p>Функция <code>saddle</code> точно удовлетворяет и сеточному уравнению
+в точной арифметике; она удобна для проверки итераций. Для проверки
+второго порядка используется <code>sine</code>: при уменьшении шага
+вдвое ошибка должна уменьшаться примерно вчетверо, если ошибка
+незавершённых итераций достаточно мала.</p>
+<p>На защите: почему границы фиксированы; почему порядок обхода важен;
+почему нужна атомарность; чем невязка отличается от ошибки; что вошло во
+время.</p>
+<h2 id="кратчайшие-пути">Кратчайшие пути</h2>
+<p>Нужно найти кратчайшие пути между всеми парами вершин. Джонсон
+сначала вычисляет потенциалы Беллманом—Фордом. Веса преобразуются в
+неотрицательные, затем из каждой вершины запускается Дейкстра. Исходные
+расстояния восстанавливаются. При отрицательном цикле задача
+отклоняется.</p>
+<p>Граф при параллельном поиске не изменяется. У каждого расчёта
+собственные массивы расстояний и предшественников. Готовый блок из одной
+исходной вершины можно безопасно передать писателю: последующие расчёты
+его не исправляют.</p>
+<p>Очередь содержит завершённые блоки, писатель восстанавливает маршруты
+и сохраняет <code>source,target,distance,path</code>. Вершины нумеруются
+от нуля. <code>inf</code> и пустой маршрут означают недостижимость. Путь
+из вершины в себя имеет длину ноль и содержит эту вершину. Порядок строк
+между источниками может меняться, но каждая пара должна присутствовать
+ровно один раз.</p>
+<p>При полном выводе маршрутов объём файла может расти быстрее матрицы
+расстояний: одна строка маршрута может содержать до n вершин. Поэтому
+размеры графов для опытов выбраны умеренными. Flush после источника
+передаёт буфер ОС, но не гарантирует физическую запись на
+накопитель.</p>
+<p>На защите: почему выбрана независимость по источникам; почему нельзя
+сохранять промежуточное расстояние как окончательное; зачем отдельный
+писатель; что происходит при заполнении очереди и ошибке файла.</p>
+<h2 id="менеджер-и-вычислители">Менеджер и вычислители</h2>
+<p>Это дискретно-событийная имитация. В календаре лежат будущие
+завершения передачи, вычисления и доступа к очереди. Часы сразу
+переходят к ближайшему событию. <code>sleep</code> и реальные сетевые
+соединения не используются.</p>
+<p>Принятая трактовка фотографии: V — объём пакета в байтах, V=m*b.
+Входная и выходная запись могут иметь разный размер. m — размер пакета,
+p — число вычислителей, N — общее число записей. Параметры L и r
+управляют передачей, t — полезной обработкой одной записи.</p>
+<p>Модель имеет одного менеджера и один общий полудуплексный канал:
+одновременно идёт только одна входная или выходная передача. Готовые
+результаты обслуживаются приоритетно. Другая топология потребовала бы
+другой модели. Отдельная загрузка CPU менеджера не задаётся; менеджер
+управляет каналом.</p>
+<p>Без очереди вычислитель ждёт получения пакета, считает, ждёт отправки
+результата и лишь затем получает следующий. В режиме queued входная
+очередь заранее пополняется менеджером. Вычислитель берёт пакет,
+считает, помещает результат в выходную очередь и может взять следующий
+пакет, пока менеджер отправляет предыдущий результат.</p>
+<p>Входная и выходная очереди общие для всех вычислителей, каждая
+вместимостью q пакетов. Исходная последовательность N записей — запас
+заданий у менеджера, а не неограниченная очередь уже доставленных
+данных. Сообщение в канале учитывается отдельно. Для выходной очереди
+слот резервируется на время put. Обращения take и put имеют заданные
+локальные стоимости Tc1, Tc2; дополнительная конкуренция за mutex
+моделью не вводится.</p>
+<p>Идеальный режим обнуляет сетевые и очередные расходы, но сохраняет
+пакетное распределение и неоднородность вычислений. Blocking учитывает
+полные сетевые задержки. Queued учитывает те же задержки и стоимости
+доступа к очередям. Передача не ускоряется: её время может перекрываться
+с обработкой. При заполнении выходной очереди вычислитель снова
+ждёт.</p>
+<p>Полезная работа задана по номерам записей и seed, поэтому изменение m
+не меняет суммарный объём вычислений. Jitter в диапазоне [0,1) задаёт
+неоднородность стоимости обработки. Сравниваются одинаковые N, seed и
+t.</p>
+<p>Занятость = сумма полезного времени / (p * время модели). Остальное
+время разделено на ожидание входа, ожидание выхода, локальные операции
+очереди и хвост после окончания заданий конкретного вычислителя. Это
+различает сетевой простой и неизбежный дисбаланс в конце опыта.</p>
+<p>На защите: почему очередь не ускоряет сеть; зачем объединять записи;
+почему очень большой пакет может ухудшить баланс; когда канал становится
+пределом производительности; чем виртуальные вычислители отличаются от
+потоков CPU.</p>
+<h1 id="эксперименты-и-результаты">Эксперименты и результаты</h1>
+<h2 id="формат-сценария">Формат сценария</h2>
+<p>Один параметр на строку: <code>имя=значение</code>, списки целых
+разделяются запятой. <code>#</code> начинает комментарий. Повторные и
+неизвестные ключи отвергаются. Величины времени — секунды, скорости сети
+— байты/с, объёмы — байты.</p>
+<p><code>run</code> выполняет один повтор численного или графового
+опыта, <code>bench</code> — число повторов из сценария. Для
+детерминированной модели сети оба режима выполняют по одному расчёту
+каждой комбинации: повтор с тем же seed не является новым независимым
+измерением.</p>
+<h2 id="первая-работа">Первая работа</h2>
+<p><code>n</code> — внутренние узлы по одной координате; полный массив
+(n+2)². <code>threads</code> — число потоков у async. Seq всегда
+выполняется одним потоком. <code>problem=saddle|quadratic|sine</code>;
+<code>stop=residual|change</code>. <code>tolerance</code> — порог
+выбранного критерия. <code>max_iterations</code> — предел проходов.</p>
+<p><code>poisson.csv</code>: метод, размер, потоки, повтор, проходы,
+секунды, изменение, ошибка, невязка, достижение критерия. Время включает
+проходы и контроль невязки, но не создание сетки и итоговую оценку
+ошибки. Перед каждой конфигурацией выполняется небольшой неизмеряемый
+прогрев.</p>
+<p>Основные опыты:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> quick</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> scaling</span></code></pre></div>
+<p>В summary выводится медиана времени повторов. Ускорение полного
+решения отражает также изменение числа проходов. Доля последовательной
+проверки невязки ограничивает возможное ускорение.</p>
+<h2 id="вторая-работа">Вторая работа</h2>
+<p><code>vertices</code>, <code>edges_per_vertex</code> задают
+сгенерированный ориентированный граф. <code>negative=1</code> разрешает
+отрицательные рёбра без отрицательных циклов: генератор добавляет к
+положительному весу разность потенциалов вершин.
+<code>queue_capacity</code> измеряется готовыми блоками источников.</p>
+<p>Для своего графа задайте <code>graph_file=путь</code> в сценарии.
+Первая строка: число вершин и рёбер. Затем ровно указанное число строк
+<code>from to weight</code>. Разрешены веса от -10^9 до 10^9 и до 10000
+вершин; выбраны ограничения, при которых промежуточные расстояния
+помещаются в int64. Матрица всех расстояний в основном потоковом расчёте
+не создаётся.</p>
+<pre class="text"><code>4 4
+0 1 2
+1 2 -1
+0 2 5
+2 3 3</code></pre>
+<p><code>paths.csv</code> содержит полное время до close файла, время
+завершения последнего поиска, время первого flush блока, сумму времён
+отдельных Дейкстр, число записей, пик очереди и признак перекрытия.
+Сумма времён Дейкстр не равна полному времени параллельной программы.
+Подготовка Джонсона, передача результатов и файловый вывод входят в
+полное время. Время последнего вычисления не является «чистым временем
+без I/O»: заполненная очередь способна задержать начало следующего
+поиска.</p>
+<p><code>overlapped=1</code> означает, что при flush блока был активен
+хотя бы один поиск. На маленьких графах значение может быть нулём:
+вычисления уже закончились. Подробная трасса позволяет проверить
+последовательность событий.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span></code></pre></div>
+<p>Пути между равными по длине альтернативами могут отличаться в другой
+реализации. Для проверки нужны допустимость маршрута и вес, а не только
+побайтовое сравнение файлов.</p>
+<h2 id="третья-работа">Третья работа</h2>
+<p><code>workers=p</code>, <code>batch=m</code>,
+<code>capacity=q</code>. <code>records=N</code> одинаково во всех
+режимах. <code>input_bytes</code>, <code>output_bytes</code> — размеры
+одной входной и выходной записи. <code>latency_in/out</code>,
+<code>rate_in/out</code> задают канал; <code>compute_per_record</code> —
+обработку. <code>take_cost/put_cost</code> — локальную работу с очередью
+на один пакет.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> slow_network</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> compute_heavy</span></code></pre></div>
+<p>Для каждого p выбирается минимальное время среди исследованных m и q,
+рядом оценивается занятость. Это лучший вариант заданной сетки
+параметров, а не доказанный глобальный оптимум. Бесконечно увеличивать
+пакет нельзя: вычислители могут остаться без работы, а задержка первого
+результата вырастет.</p>
+<p><code>network.csv</code> содержит модельное время, суммарную полезную
+работу, занятость, долю неполезного времени, занятость канала, стоимость
+очередных операций, число завершённых записей и пиковые размеры
+очередей. <code>workers.csv</code> раскладывает время каждого
+вычислителя по причинам. Сумма полезного времени и четырёх остальных
+составляющих равна длительности модели для каждого w.</p>
+<p>Условие Tc1+Tc2 &lt; T1+T2 выполнено в штатных сценариях. Стоимости
+очереди входят в результат и не подменяют сетевые задержки. На
+насыщенном канале очередь может не дать выигрыша или даже добавить
+небольшой расход.</p>
+<h2 id="чего-не-следует-заключать">Чего не следует заключать</h2>
+<p>Больше потоков не означает быстрее. Три коротких повтора не дают
+строгого доверительного интервала. Скорости контейнера и ноутбука не
+сравниваются как скорости одного компьютера. Опыты с trace и
+санитайзерами не используются для оценки ускорения обычной версии. Для
+финальной защиты лучше сохранить 5–10 повторов на ноутбуке с одинаковыми
+условиями питания и нагрузки.</p>
+<h1 id="git-и-открытый-репозиторий-github">Git и открытый репозиторий
+GitHub</h1>
+<p>Git хранит историю на компьютере. GitHub хранит её удалённую копию и
+запускает проверки. Сначала проект можно полностью проверить без
+аккаунта.</p>
+<h2 id="первый-запуск-git">Первый запуск Git</h2>
+<p>Выполните в папке распакованного проекта:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Имя для коммитов: &#39;</span> <span class="va">git_name</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Email для коммитов: &#39;</span> <span class="va">git_email</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;</span><span class="va">$git_name</span><span class="st">&quot;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;</span><span class="va">$git_email</span><span class="st">&quot;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--stat</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлен стенд и три лабораторные&quot;</span></span></code></pre></div>
+<p>Здесь имя и email задаются только для этого проекта. Для открытой
+истории можно использовать адрес noreply из GitHub Settings → Emails.
+Перед commit <code>git diff --cached --stat</code> показывает, какие
+файлы попадут в историю. <code>build/</code> и текущие
+<code>runs/</code> исключены через <code>.gitignore</code>.</p>
+<p>Если проект уже клонирован из bundle или GitHub и
+<code>git status</code> работает, повторно создавать первый коммит не
+нужно. Настройте только имя и email.</p>
+<h2 id="создать-репозиторий-через-github-cli">Создать репозиторий через
+GitHub CLI</h2>
+<p>Один раз установите клиент и войдите в свой аккаунт:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> gh</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth setup-git</span></code></pre></div>
+<p>Программа покажет адрес и код для входа. Откройте адрес в браузере
+Windows, войдите в свой аккаунт и выполните предложенные шаги. Пароль
+или токен в этот чат передавать не нужно.</p>
+<p>После успешного входа, находясь в проекте:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view <span class="at">--web</span></span></code></pre></div>
+<p>Если имя занято, используйте другое имя в
+<code>gh repo create</code>. Команда создаёт открытый репозиторий:
+загруженные файлы сможет читать любой пользователь. Разрешение на чтение
+не заменяет выбор лицензии своего кода. В проекте сохранена лицензия
+doctest; отдельная лицензия авторского кода не назначена.</p>
+<h2 id="если-репозиторий-создан-на-сайте">Если репозиторий создан на
+сайте</h2>
+<p>Создайте пустой открытый репозиторий. Не добавляйте на сайте README,
+лицензию или <code>.gitignore</code>: локальные файлы уже подготовлены.
+Скопируйте HTTPS URL из страницы репозитория. После
+<code>gh auth login</code> и <code>gh auth setup-git</code>
+выполните:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL пустого репозитория: &#39;</span> <span class="va">repo_url</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
+<p>Если <code>origin</code> уже существует, сначала проверьте
+<code>git remote -v</code>. Для осознанной замены адреса используйте
+<code>git remote set-url origin "$repo_url"</code>. Не запускайте
+<code>gh repo create</code>, если репозиторий уже создан этим
+способом.</p>
+<h2 id="обычная-работа">Обычная работа</h2>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/poisson.cpp tests/test_labs.cpp</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Уточнён критерий остановки&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>Добавляйте фактически изменённые файлы. <code>git add</code> готовит
+снимок, <code>commit</code> сохраняет его локально, <code>push</code>
+отправляет коммиты на GitHub. Получить обновления перед началом
+работы:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span></code></pre></div>
+<p>Если есть несохранённые изменения, сначала разберите
+<code>git status</code> и сохраните их коммитом. Не применяйте
+принудительную отправку ради устранения сообщения об ошибке.</p>
+<h2 id="изменения-в-отдельной-ветке">Изменения в отдельной ветке</h2>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> experiment/queue-size</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># изменить код или сценарий, затем проверить</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add cases/network/batches.case</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлен размер очереди в эксперимент&quot;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin experiment/queue-size</span></code></pre></div>
+<p>Вернуться в основную ветку и включить готовое изменение:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge experiment/queue-size</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<h2 id="новый-компьютер-и-просмотр-истории">Новый компьютер и просмотр
+истории</h2>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL репозитория: &#39;</span> <span class="va">repo_url</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> parallel-practicum</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-8</span></span></code></pre></div>
+<p>В комплекте также есть <code>parallel-practicum.bundle</code>:
+автономная история, созданная при подготовке проекта. Её можно
+клонировать без сети:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone /путь/к/parallel-practicum.bundle ~/projects/parallel-practicum</span></code></pre></div>
+<p>После такого клонирования <code>origin</code> указывает на bundle.
+Для отправки на уже созданный GitHub замените адрес через
+<code>git remote set-url origin</code>. Если репозитория ещё нет,
+сначала переименуйте локальный remote, затем создайте новый
+репозиторий:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin source-bundle</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span></code></pre></div>
+<h2 id="автоматические-проверки">Автоматические проверки</h2>
+<p>После push файл <code>.github/workflows/check.yml</code> запускает
+сборку и тесты на GitHub в release и sanitize. Результат виден во
+вкладке Actions. Полные эксперименты на скорость туда не включены:
+сервер GitHub и ваш ноутбук имеют разные ресурсы. Численные результаты
+остаются в CSV опыта.</p>
+<h2 id="сохранить-выбранные-результаты">Сохранить выбранные
+результаты</h2>
+<p>Текущие <code>runs/</code> не отправляются в Git автоматически. Для
+нужного опыта скопируйте его в отдельный каталог примеров, проверьте
+метаданные и размер, затем добавьте именно этот каталог. Большие файлы
+всех маршрутов обычно не нужны в истории: достаточно сценария, итогового
+CSV и проверочной выборки.</p>
+<p>Официальное описание команд: <a
+href="https://cli.github.com/manual/gh_repo_create">gh repo create</a> и
+<a href="https://cli.github.com/manual/gh_auth_login">gh auth
+login</a>.</p>
+</body>
+</html>

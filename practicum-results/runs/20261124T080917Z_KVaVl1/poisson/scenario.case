@@ -1,0 +1,6 @@
+n=24,48
+threads=1,4
+repeats=3
+stop=residual
+tolerance=1e-4
+problem=saddle

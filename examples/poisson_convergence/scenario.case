@@ -1,0 +1,6 @@
+n=15,31,63
+threads=1,4
+repeats=3
+stop=residual
+tolerance=1e-7
+problem=sine

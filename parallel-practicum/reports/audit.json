@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "run": "20261124T080917Z_KVaVl1",
+      "command": "bench all --case quick ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "network": {
+          "rows": 48,
+          "worker_rows": 180
+        },
+        "paths": {
+          "rows": 36,
+          "async_runs": 12,
+          "active_at_flush": 11,
+          "first_write_before_last_search": 12
+        },
+        "poisson": {
+          "rows": 18,
+          "max_residual": 9.996761531572143e-05,
+          "max_error": 5.0492296867765685e-06
+        }
+      }
+    },
+    {
+      "run": "20261124T081222Z_iGzJyx",
+      "command": "bench 1 --case scaling ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "poisson": {
+          "rows": 60,
+          "max_residual": 9.999283588635331e-05,
+          "max_error": 5.062975464386471e-06
+        }
+      }
+    },
+    {
+      "run": "20261124T081340Z_Q3Fgns",
+      "command": "bench 1 --case convergence ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "poisson": {
+          "rows": 27,
+          "max_residual": 9.997863159583176e-08,
+          "max_error": 0.0032189611382340555
+        }
+      }
+    },
+    {
+      "run": "20261124T081343Z_Fw2Zau",
+      "command": "bench 2 --case graph_sizes ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "paths": {
+          "rows": 81,
+          "async_runs": 27,
+          "active_at_flush": 27,
+          "first_write_before_last_search": 27
+        }
+      }
+    },
+    {
+      "run": "20261124T081347Z_icU6xt",
+      "command": "bench 3 --case batches ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "network": {
+          "rows": 225,
+          "worker_rows": 1215
+        }
+      }
+    },
+    {
+      "run": "20261124T081347Z_nx0WIk",
+      "command": "bench 3 --case slow_network ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "network": {
+          "rows": 72,
+          "worker_rows": 312
+        }
+      }
+    },
+    {
+      "run": "20261124T081348Z_ORT4fb",
+      "command": "bench 3 --case compute_heavy ",
+      "source_hashes_checked": 10,
+      "modules": {
+        "network": {
+          "rows": 72,
+          "worker_rows": 312
+        }
+      }
+    }
+  ],
+  "row_counts": {
+    "network": 417,
+    "workers": 2019,
+    "paths": 117,
+    "poisson": 105
+  },
+  "max_worker_balance_difference_seconds": 5.4285465012071654e-12,
+  "limits": [
+    "Маршруты и расстояния не перепроверяются по счётчикам CSV.",
+    "Контрольные суммы не восстанавливают отсутствующую историю Git."
+  ]
+}

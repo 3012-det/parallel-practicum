@@ -1,0 +1,9 @@
+records=2048
+workers=1,2,4,8
+batch=1,8,32,128
+capacity=4
+latency_in=0.002
+latency_out=0.002
+rate_in=2000000
+rate_out=2000000
+compute_per_record=0.0002
