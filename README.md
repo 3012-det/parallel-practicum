@@ -9,6 +9,12 @@
 В Windows сначала откройте установленную Ubuntu из PowerShell:
 
 ```powershell
+wsl
+```
+
+Для полного подражания автору укажите версию Ubuntu:
+
+```powershell
 wsl -d Ubuntu-22.04
 ```
 
@@ -94,7 +100,7 @@ python3 tools/summary.py runs/имя_опыта
 Функции и переменные — `snake_case`, типы — `PascalCase`, скобки — Allman,
 4 пробела. Интерфейсы в `.h`, реализация в `.cpp`. Комментарии объясняют
 формулу, ограничение или синхронизацию. `.clang-format` взят из согласованного
-стиля; неподдерживаемый ключ `AlignAfterOperator` заменён на `AlignOperands`.
+стиля, являющегося наследием CGSG; неподдерживаемый ключ `AlignAfterOperator` заменён на `AlignOperands`.
 
 ## Проверки и ограничения
 
