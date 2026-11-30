@@ -10,3 +10,10 @@ CMakeCache.txt
 .idea/
 __pycache__/
 .venv/
+
+# Local archives
+/*.zip
+/*.rar
+/*.tar.gz
+/*.bundle
+*:Zone.Identifier
