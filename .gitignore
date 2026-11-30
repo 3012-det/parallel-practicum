@@ -17,3 +17,6 @@ __pycache__/
 /*.tar.gz
 /*.bundle
 *:Zone.Identifier
+
+/practicum-results/
+/build/
