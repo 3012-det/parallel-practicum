@@ -6,13 +6,22 @@
 
 ## Быстрый запуск в Ubuntu или WSL
 
-Распакуйте проект в новую папку `~/projects/parallel-practicum`.
+В Windows сначала откройте установленную Ubuntu из PowerShell:
+
+```powershell
+wsl -d Ubuntu-22.04
+```
+
+Имя дистрибутива можно проверить командой `wsl --list --verbose`.
+Следующие команды выполняются уже в Ubuntu.
+
+Распакуйте проект в папку `~/projects/parallel-practicum-wsl`.
 Из терминала Ubuntu можно открыть её командой `explorer.exe .` и скопировать
 туда содержимое архива через Проводник Windows. Старый `gergel-lab` оставьте отдельно.
 
 ```bash
-mkdir -p ~/projects/parallel-practicum
-cd ~/projects/parallel-practicum
+mkdir -p ~/projects/parallel-practicum-wsl
+cd ~/projects/parallel-practicum-wsl
 explorer.exe .
 ```
 
@@ -30,7 +39,7 @@ sudo apt install -y build-essential cmake git python3
 doctest 2.4.12 уже включён в `third_party`; сборка не скачивает зависимости.
 
 ```bash
-cd ~/projects/parallel-practicum
+cd ~/projects/parallel-practicum-wsl
 bash ./lab check
 bash ./lab run 1 --case small
 bash ./lab run 2 --case small --trace
@@ -50,6 +59,7 @@ bash ./lab bench all --case quick
 
 ## Что открыть дальше
 
+- [Разбор измерений на ноутбуке от 24.11.2026](reports/results_review.md).
 - [Как устроен стенд](docs/environment.md).
 - [Как понимать три работы](docs/understanding.md).
 - [Сценарии и смысл столбцов](docs/experiments.md).
@@ -92,6 +102,16 @@ python3 tools/summary.py runs/имя_опыта
 точные решения Пуассона, порядок по шагу, отмену очереди при ошибке записи,
 сохранность пакетов и баланс времени модели сети. Они не доказывают
 отсутствие всех возможных ошибок на произвольных входах.
+
+Для проверки полноты и согласованности сохранённых измерений:
+
+```bash
+python3 tools/audit_results.py runs --out reports/audit.json
+```
+
+Проверяются конфигурации и повторы, критерии остановки, счётчики,
+контрольные суммы исходников и баланс модели. Это отдельная проверка данных;
+она не пересчитывает маршруты по одним только итоговым счётчикам.
 
 Санитайзеры используются отдельно от измерений. Если LeakSanitizer
 сообщает, что среда не поддерживает его работу (например, под ptrace),

@@ -5,28 +5,15 @@ Git хранит историю на компьютере. GitHub хранит �
 
 ## Первый запуск Git
 
-Выполните в папке распакованного проекта:
+Выполните в рабочей папке Ubuntu:
 
 ```bash
-cd ~/projects/parallel-practicum
+cd ~/projects/parallel-practicum-wsl
 git init -b main
-read -r -p 'Имя для коммитов: ' git_name
-read -r -p 'Email для коммитов: ' git_email
-git config user.name "$git_name"
-git config user.email "$git_email"
-git status
-git add .
-git diff --cached --stat
-git commit -m "Добавлен стенд и три лабораторные"
 ```
 
-Здесь имя и email задаются только для этого проекта. Для открытой истории
-можно использовать адрес noreply из GitHub Settings → Emails.
-Перед commit `git diff --cached --stat` показывает, какие файлы попадут в историю.
-`build/` и текущие `runs/` исключены через `.gitignore`.
-
-Если проект уже клонирован из bundle или GitHub и `git status` работает,
-повторно создавать первый коммит не нужно. Настройте только имя и email.
+Если проект уже клонирован, достаточно перейти в его рабочую папку.
+Сборка, текущие `runs/` и архив результатов исключены через `.gitignore`.
 
 ## Создать репозиторий через GitHub CLI
 
@@ -34,20 +21,35 @@ git commit -m "Добавлен стенд и три лабораторные"
 
 ```bash
 sudo apt install -y gh
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git
+gh auth login --hostname github.com --git-protocol https --web --scopes workflow
 ```
 
 Программа покажет адрес и код для входа. Откройте адрес в браузере Windows,
 войдите в свой аккаунт и выполните предложенные шаги. Пароль или токен
 в этот чат передавать не нужно.
 
+Дождитесь завершения входа перед следующим блоком. Разрешение `workflow`
+нужно для отправки включённого файла автоматических проверок GitHub Actions.
+
 После успешного входа, находясь в проекте:
 
 ```bash
+gh auth setup-git
+github_login=$(gh api user --jq .login)
+github_id=$(gh api user --jq .id)
+git config user.name "$github_login"
+git config user.email "$github_id+$github_login@users.noreply.github.com"
+git add .
+git diff --cached --stat
+git commit -m "Добавлены лабораторные и результаты экспериментов"
 gh repo create parallel-practicum --public --source=. --remote=origin --push
 gh repo view --web
 ```
+
+Автор коммитов задаётся локально для этого проекта: ник GitHub и адрес noreply.
+При желании вместо них можно указать выбранные имя и email вручную.
+`git diff --cached --stat` показывает состав первого коммита. Если коммиты
+уже есть и изменённых файлов нет, новый коммит перед публикацией не требуется.
 
 Если имя занято, используйте другое имя в `gh repo create`. Команда создаёт
 открытый репозиторий: загруженные файлы сможет читать любой пользователь.

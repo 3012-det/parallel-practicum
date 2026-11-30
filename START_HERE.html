@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Вычислительный практикум: запуск и работа</title>
+  <title>Вычислительный практикум: среда и результаты</title>
   <style>
     html {
       color: #1a1a1a;
@@ -234,7 +234,7 @@
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Вычислительный практикум: запуск и работа</h1>
+<h1 class="title">Вычислительный практикум: среда и результаты</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -252,6 +252,21 @@ WSL</a></li>
 <li><a href="#проверки-и-ограничения"
 id="toc-проверки-и-ограничения">Проверки и ограничения</a></li>
 <li><a href="#источники" id="toc-источники">Источники</a></li>
+</ul></li>
+<li><a href="#результаты-опытов-от-24.11.2026"
+id="toc-результаты-опытов-от-24.11.2026">Результаты опытов от
+24.11.2026</a>
+<ul>
+<li><a href="#проверка-данных" id="toc-проверка-данных">Проверка
+данных</a></li>
+<li><a href="#первая-работа-пуассон"
+id="toc-первая-работа-пуассон">Первая работа: Пуассон</a></li>
+<li><a href="#вторая-работа-кратчайшие-пути-и-запись"
+id="toc-вторая-работа-кратчайшие-пути-и-запись">Вторая работа:
+кратчайшие пути и запись</a></li>
+<li><a href="#третья-работа-модель-сети"
+id="toc-третья-работа-модель-сети">Третья работа: модель сети</a></li>
+<li><a href="#что-дальше" id="toc-что-дальше">Что дальше</a></li>
 </ul></li>
 <li><a href="#как-устроен-стенд" id="toc-как-устроен-стенд">Как устроен
 стенд</a>
@@ -333,35 +348,41 @@ id="toc-сохранить-выбранные-результаты">Сохран
 запускает проверки и сохраняет опыты.</p>
 <h2 id="быстрый-запуск-в-ubuntu-или-wsl">Быстрый запуск в Ubuntu или
 WSL</h2>
-<p>Распакуйте проект в новую папку
-<code>~/projects/parallel-practicum</code>. Из терминала Ubuntu можно
-открыть её командой <code>explorer.exe .</code> и скопировать туда
+<p>В Windows сначала откройте установленную Ubuntu из PowerShell:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">-</span>d Ubuntu-22<span class="op">.</span><span class="dv">04</span></span></code></pre></div>
+<p>Имя дистрибутива можно проверить командой
+<code>wsl --list --verbose</code>. Следующие команды выполняются уже в
+Ubuntu.</p>
+<p>Распакуйте проект в папку
+<code>~/projects/parallel-practicum-wsl</code>. Из терминала Ubuntu
+можно открыть её командой <code>explorer.exe .</code> и скопировать туда
 содержимое архива через Проводник Windows. Старый
 <code>gergel-lab</code> оставьте отдельно.</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projects/parallel-practicum</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">explorer.exe</span> .</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projects/parallel-practicum-wsl</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum-wsl</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">explorer.exe</span> .</span></code></pre></div>
 <p>В этой папке после копирования должны лежать <code>lab</code>,
 <code>CMakeLists.txt</code> и <code>src/</code>.
 <code>START_HERE.html</code> можно открыть обычным браузером: это
 инструкция без подключения к сети.</p>
 <p>Один раз установите инструменты:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> build-essential cmake git python3</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> build-essential cmake git python3</span></code></pre></div>
 <p>Нужны CMake не ниже 3.21 и компилятор с C++17/OpenMP. Ninja не
 требуется. doctest 2.4.12 уже включён в <code>third_party</code>; сборка
 не скачивает зависимости.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 1 <span class="at">--case</span> small</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 3 <span class="at">--case</span> small</span></code></pre></div>
-<p>Все три коротких эксперимента:</p>
 <div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench all <span class="at">--case</span> quick</span></code></pre></div>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum-wsl</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 1 <span class="at">--case</span> small</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 3 <span class="at">--case</span> small</span></code></pre></div>
+<p>Все три коротких эксперимента:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench all <span class="at">--case</span> quick</span></code></pre></div>
 <p>Параметры меняются в <code>cases/</code>, исходники для этого менять
 не нужно. Каждый запуск получает собственную папку <code>runs/</code>.
 Не запускайте опыты на скорость одновременно с другими тяжёлыми
@@ -369,6 +390,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="
 <code>summary.md</code>.</p>
 <h2 id="что-открыть-дальше">Что открыть дальше</h2>
 <ul>
+<li><a href="reports/results_review.md">Разбор измерений на ноутбуке от
+24.11.2026</a>.</li>
 <li><a href="docs/environment.md">Как устроен стенд</a>.</li>
 <li><a href="docs/understanding.md">Как понимать три работы</a>.</li>
 <li><a href="docs/experiments.md">Сценарии и смысл столбцов</a>.</li>
@@ -377,14 +400,14 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="
 примеры результатов</a>.</li>
 </ul>
 <h2 id="основные-команды">Основные команды</h2>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab build</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/summary.py runs/имя_опыта</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab build</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/summary.py runs/имя_опыта</span></code></pre></div>
 <p>Графы записываются в CSV с расстояниями и маршрутами. У
 <code>paths</code> режимы <code>none</code>, <code>sync</code>,
 <code>async</code> означают отсутствие записи, запись рабочими потоками
@@ -410,11 +433,18 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="
 маршрутов, точные решения Пуассона, порядок по шагу, отмену очереди при
 ошибке записи, сохранность пакетов и баланс времени модели сети. Они не
 доказывают отсутствие всех возможных ошибок на произвольных входах.</p>
+<p>Для проверки полноты и согласованности сохранённых измерений:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/audit_results.py runs <span class="at">--out</span> reports/audit.json</span></code></pre></div>
+<p>Проверяются конфигурации и повторы, критерии остановки, счётчики,
+контрольные суммы исходников и баланс модели. Это отдельная проверка
+данных; она не пересчитывает маршруты по одним только итоговым
+счётчикам.</p>
 <p>Санитайзеры используются отдельно от измерений. Если LeakSanitizer
 сообщает, что среда не поддерживает его работу (например, под ptrace),
 можно отдельно проверить ASan/UBSan:</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">ASAN_OPTIONS</span><span class="op">=</span>detect_leaks=0 <span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">ASAN_OPTIONS</span><span class="op">=</span>detect_leaks=0 <span class="va">LAB_PROFILE</span><span class="op">=</span>sanitize <span class="fu">bash</span> ./lab check</span></code></pre></div>
 <p>Это отключает только поиск утечек; такой запуск нельзя называть
 проверкой утечек. Профиль по умолчанию поиск утечек не отключает.
 ASan/UBSan не заменяют проверку гонок.</p>
@@ -428,6 +458,207 @@ ASan/UBSan не заменяют проверку гонок.</p>
 Cilk не используется.</p>
 <p>doctest 2.4.12: https://github.com/doctest/doctest/tree/v2.4.12,
 лицензия сохранена рядом с заголовочным файлом.</p>
+<h1 id="результаты-опытов-от-24.11.2026">Результаты опытов от
+24.11.2026</h1>
+<p>Проверены семь запусков: один короткий и шесть основных сценариев.
+Все завершились с кодом 0. В файлах основных показателей 639 строк, в
+том числе 537 строк основной серии; отдельно сохранено 2019 строк
+времени вычислителей модели сети.</p>
+<p>Среда: Ubuntu 22.04 в WSL2, Intel Core i5-13420H, 12 логических
+процессоров, GNU C++ 11.4.0, CMake 3.22.1. Измерительная сборка Release,
+<code>-O3 -DNDEBUG</code>. Основная серия выполнена с
+<code>OMP_DYNAMIC=false</code>, без трассировки. Пути сборки указывают
+на файловую систему Ubuntu.</p>
+<h2 id="проверка-данных">Проверка данных</h2>
+<p>Полнота конфигураций и повторов проверена по сохранённым сценариям.
+Все 105 численных решений достигли своего критерия остановки. Счётчики
+графовых запусков с выводом равны n²; очередь не превышает заданную
+вместимость. В модели сети завершено ровно N записей каждой
+конфигурации, число пакетов соответствует округлению N/m вверх.</p>
+<p>Для каждого из 2019 вычислителей сумма полезной работы, ожиданий
+входа и выхода, очередных операций и хвоста равна полному модельному
+времени. Максимальное расхождение — 5,43·10⁻¹² с. Время общего канала
+совпадает с прямой формулой по задержкам, размерам записей и скоростям
+передачи.</p>
+<p>В каждом запуске проверено десять контрольных сумм исходных файлов,
+всего 70 совпадений с комплектом проекта. Коммит Git в исходных запусках
+ещё не записывался. Сам исполняемый файл и полные маршрутные CSV в архив
+измерений не входили. Контроль итоговых счётчиков не заменяет проверку
+расстояний, маршрутов и каждой пары в полном файле.</p>
+<p>Машиночитаемый результат находится в <code>audit.json</code>.
+Повторить проверку на исходной папке запусков можно так:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/audit_results.py runs <span class="at">--out</span> reports/audit.json</span></code></pre></div>
+<h2 id="первая-работа-пуассон">Первая работа: Пуассон</h2>
+<p>Основная серия включает 60 измерений: два размера сетки,
+последовательный метод и пять вариантов числа потоков для 6.3, пять
+повторов каждого. Времена ниже — медианы. Сравнение выполнено при
+невязке не выше 10⁻⁴.</p>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>6.1, с</th>
+<th>6.3, четыре потока, с</th>
+<th>Ускорение 6.3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>64</td>
+<td>0.116598</td>
+<td>0.205333</td>
+<td>0.568</td>
+</tr>
+<tr class="even">
+<td>128</td>
+<td>1.837331</td>
+<td>2.169800</td>
+<td>0.847</td>
+</tr>
+</tbody>
+</table>
+<p>На исследованных сетках ускорение относительно 6.1 не получено. При
+n=128 четыре потока дают время примерно на 18,1 % больше базового.
+Увеличение числа потоков до 12 также не помогает: медиана 3,000605 с. В
+программе на каждом проходе выполняются параллельная область, атомарные
+обращения, сведение максимума и последовательная проверка невязки. Доли
+этих расходов отдельно не профилировались. Число проходов также
+различается: 21438 у 6.1 и медиана 22151 у 6.3 с четырьмя потоками.</p>
+<p>Максимальная невязка основной серии — 9,99929·10⁻⁵, максимальная
+ошибка относительно аналитического решения — 5,063·10⁻⁶. Контрольная
+синусная задача на сетках 15, 31 и 63 показывает ошибки 0,00321896;
+0,000803573; 0,000200817. Отношения 4,006 и 4,002 подтверждают второй
+порядок по шагу на выбранном гладком решении.</p>
+<p>Для защиты: наличие нескольких потоков не гарантирует ускорение.
+Здесь получен корректный результат при заданной невязке, но расходы этой
+реализации превышают выигрыш от распределения вычислений.</p>
+<h2 id="вторая-работа-кратчайшие-пути-и-запись">Вторая работа:
+кратчайшие пути и запись</h2>
+<p>Основная серия содержит 81 измерение: три размера графа, три режима,
+три варианта числа вычислителей и три повтора. Для 512 вершин получены
+следующие медианы полного времени:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Режим</th>
+<th>Один вычислитель, с</th>
+<th>Четыре вычислителя, с</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td>0.053004</td>
+<td>0.016764</td>
+</tr>
+<tr class="even">
+<td>sync</td>
+<td>0.167705</td>
+<td>0.130311</td>
+</tr>
+<tr class="odd">
+<td>async</td>
+<td>0.122051</td>
+<td>0.127113</td>
+</tr>
+</tbody>
+</table>
+<p>Поиск без вывода ускоряется в 3,16 раза. Однако это контрольный
+режим, который не выполняет требуемую запись. Среди режимов с записью
+async с одним вычислителем примерно на 27,2 % быстрее sync с одним
+вычислителем. При четырёх вычислителях разница около 2,45 %; трёх
+повторов недостаточно, чтобы считать столь небольшую разницу
+статистически установленной. Увеличение числа вычислителей внутри async
+в этой серии не ускоряет работу.</p>
+<p>В async один вычислитель работает одновременно с отдельным писателем.
+Во всех 27 запусках async основной серии первый блок записан до
+окончания последнего поиска. Для 512 вершин и четырёх вычислителей
+медианы этих моментов — 2,064 и 124,989 мс. Условие записи по ходу
+вычислений подтверждено.</p>
+<p>Поле <code>overlapped</code> проверяет активность поиска только в
+момент flush. Положительное значение свидетельствует о перекрытии,
+нулевое может пропустить вычисления внутри интервала записи.
+Дополнительная проверка
+<code>first_write_s &lt; compute_finished_s</code> показывает, что
+первый блок сохранён до завершения всего поиска. Она не измеряет
+длительность перекрытия. Flush передаёт буфер ОС; физическая фиксация на
+накопителе не проверялась.</p>
+<h2 id="третья-работа-модель-сети">Третья работа: модель сети</h2>
+<p>В основной серии проверены 225 сочетаний параметров и режимов. Для
+каждого p ниже показан лучший найденный queued-вариант. Несколько
+ёмкостей очереди могут давать одинаковое время.</p>
+<table>
+<thead>
+<tr class="header">
+<th>p</th>
+<th>m</th>
+<th>q</th>
+<th>Время модели, с</th>
+<th>Полезная занятость</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>64</td>
+<td>1</td>
+<td>1.647165</td>
+<td>99.45 %</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>256</td>
+<td>4</td>
+<td>0.843522</td>
+<td>97.10 %</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>256</td>
+<td>4</td>
+<td>0.490788</td>
+<td>83.44 %</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>256</td>
+<td>1</td>
+<td>0.490788</td>
+<td>41.72 %</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>256</td>
+<td>1</td>
+<td>0.490788</td>
+<td>27.81 %</td>
+</tr>
+</tbody>
+</table>
+<p>При p=4 и одинаковых m=256, q=4 очередь уменьшает время с 0,571486 до
+0,490788 с, примерно на 14,1 %. При p=8 и p=12 дальнейшего сокращения
+времени queued не получается. Нижняя граница по общему каналу для m=256
+составляет 0,45568 с; сохраняются также расходы на хвост и очередь.</p>
+<p>Максимальная занятость и минимальное время — разные цели. При p=1
+вычислитель занят почти постоянно, но общее время составляет 1,647165 с.
+При p=4 время сокращается до 0,490788 с с занятостью 83,44 %. По данной
+сетке параметров четыре вычислителя уже достигают минимального времени
+queued, поэтому дальнейшее увеличение p ухудшает среднюю занятость.</p>
+<p>Медленная сеть показывает режим насыщения: при p=4 queued практически
+не выигрывает у blocking. При длительных вычислениях p=4 лучшая очередь
+даёт 2,073669 с и 98,75 % занятости. Её выигрыш получается при иных m и
+q, поэтому это сравнение настроенных режимов, а не только включения
+очереди.</p>
+<p>Время здесь модельное. Очередь перекрывает передачу с обработкой, но
+не уменьшает физическое время передачи одного и того же объёма данных.
+Лучшие найденные параметры ограничены проверенной сеткой значений.</p>
+<h2 id="что-дальше">Что дальше</h2>
+<p>Отчёты Word и PDF обновлены по этим результатам. C++-алгоритмы не
+менялись. Далее рабочую папку можно опубликовать как открытый
+репозиторий по инструкции <code>docs/git.md</code>. Краткие сценарии,
+полные измерительные серии, модульные тесты и проверка сохранённых CSV
+выполняют разные задачи; их результаты следует оценивать отдельно.</p>
 <h1 id="как-устроен-стенд">Как устроен стенд</h1>
 <p>Стенд — это соглашение о запуске и небольшой общий код вокруг
 методов. Ubuntu исполняет программы, компилятор переводит C++ в машинный
@@ -452,11 +683,11 @@ Cilk не используется.</p>
 на C++. Необязательная сводка <code>tools/summary.py</code> использует
 только стандартный Python.</p>
 <h2 id="сборка-без-скрипта">Сборка без скрипта</h2>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release <span class="at">--parallel</span> 4</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctest</span> <span class="at">--preset</span> release</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./build/release/practicum_run</span> run 1 <span class="at">--case</span> small <span class="at">--out</span> runs/manual-01</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release <span class="at">--parallel</span> 4</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctest</span> <span class="at">--preset</span> release</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./build/release/practicum_run</span> run 1 <span class="at">--case</span> small <span class="at">--out</span> runs/manual-01</span></code></pre></div>
 <p>При прямом запуске каталог должен быть новым: программа не
 перезаписывает существующие CSV и сохранённый сценарий. Скрипт создаёт
 уникальный каталог сам. Настройки <code>release</code>,
@@ -643,10 +874,10 @@ t.</p>
 ошибки. Перед каждой конфигурацией выполняется небольшой неизмеряемый
 прогрев.</p>
 <p>Основные опыты:</p>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> quick</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> scaling</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> quick</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> convergence</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 1 <span class="at">--case</span> scaling</span></code></pre></div>
 <p>В summary выводится медиана времени повторов. Ускорение полного
 решения отражает также изменение числа проходов. Доля последовательной
 проверки невязки ограничивает возможное ускорение.</p>
@@ -679,9 +910,9 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="
 хотя бы один поиск. На маленьких графах значение может быть нулём:
 вычисления уже закончились. Подробная трасса позволяет проверить
 последовательность событий.</p>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab run 2 <span class="at">--case</span> small <span class="at">--trace</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 2 <span class="at">--case</span> graph_sizes</span></code></pre></div>
 <p>Пути между равными по длине альтернативами могут отличаться в другой
 реализации. Для проверки нужны допустимость маршрута и вес, а не только
 побайтовое сравнение файлов.</p>
@@ -693,10 +924,10 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href=
 <code>rate_in/out</code> задают канал; <code>compute_per_record</code> —
 обработку. <code>take_cost/put_cost</code> — локальную работу с очередью
 на один пакет.</p>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> slow_network</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> compute_heavy</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> batches</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> slow_network</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab bench 3 <span class="at">--case</span> compute_heavy</span></code></pre></div>
 <p>Для каждого p выбирается минимальное время среди исследованных m и q,
 рядом оценивается занятость. Это лучший вариант заданной сетки
 параметров, а не доказанный глобальный оптимум. Бесконечно увеличивать
@@ -725,40 +956,42 @@ GitHub</h1>
 запускает проверки. Сначала проект можно полностью проверить без
 аккаунта.</p>
 <h2 id="первый-запуск-git">Первый запуск Git</h2>
-<p>Выполните в папке распакованного проекта:</p>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Имя для коммитов: &#39;</span> <span class="va">git_name</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Email для коммитов: &#39;</span> <span class="va">git_email</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;</span><span class="va">$git_name</span><span class="st">&quot;</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;</span><span class="va">$git_email</span><span class="st">&quot;</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--stat</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлен стенд и три лабораторные&quot;</span></span></code></pre></div>
-<p>Здесь имя и email задаются только для этого проекта. Для открытой
-истории можно использовать адрес noreply из GitHub Settings → Emails.
-Перед commit <code>git diff --cached --stat</code> показывает, какие
-файлы попадут в историю. <code>build/</code> и текущие
-<code>runs/</code> исключены через <code>.gitignore</code>.</p>
-<p>Если проект уже клонирован из bundle или GitHub и
-<code>git status</code> работает, повторно создавать первый коммит не
-нужно. Настройте только имя и email.</p>
+<p>Выполните в рабочей папке Ubuntu:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projects/parallel-practicum-wsl</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span></code></pre></div>
+<p>Если проект уже клонирован, достаточно перейти в его рабочую папку.
+Сборка, текущие <code>runs/</code> и архив результатов исключены через
+<code>.gitignore</code>.</p>
 <h2 id="создать-репозиторий-через-github-cli">Создать репозиторий через
 GitHub CLI</h2>
 <p>Один раз установите клиент и войдите в свой аккаунт:</p>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> gh</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth setup-git</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> gh</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span> <span class="at">--scopes</span> workflow</span></code></pre></div>
 <p>Программа покажет адрес и код для входа. Откройте адрес в браузере
 Windows, войдите в свой аккаунт и выполните предложенные шаги. Пароль
 или токен в этот чат передавать не нужно.</p>
+<p>Дождитесь завершения входа перед следующим блоком. Разрешение
+<code>workflow</code> нужно для отправки включённого файла
+автоматических проверок GitHub Actions.</p>
 <p>После успешного входа, находясь в проекте:</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view <span class="at">--web</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth setup-git</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="va">github_login</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> api user <span class="at">--jq</span> .login<span class="va">)</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="va">github_id</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> api user <span class="at">--jq</span> .id<span class="va">)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;</span><span class="va">$github_login</span><span class="st">&quot;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;</span><span class="va">$github_id</span><span class="st">+</span><span class="va">$github_login</span><span class="st">@users.noreply.github.com&quot;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--stat</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлены лабораторные и результаты экспериментов&quot;</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view <span class="at">--web</span></span></code></pre></div>
+<p>Автор коммитов задаётся локально для этого проекта: ник GitHub и
+адрес noreply. При желании вместо них можно указать выбранные имя и
+email вручную. <code>git diff --cached --stat</code> показывает состав
+первого коммита. Если коммиты уже есть и изменённых файлов нет, новый
+коммит перед публикацией не требуется.</p>
 <p>Если имя занято, используйте другое имя в
 <code>gh repo create</code>. Команда создаёт открытый репозиторий:
 загруженные файлы сможет читать любой пользователь. Разрешение на чтение
@@ -771,68 +1004,68 @@ doctest; отдельная лицензия авторского кода не 
 Скопируйте HTTPS URL из страницы репозитория. После
 <code>gh auth login</code> и <code>gh auth setup-git</code>
 выполните:</p>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL пустого репозитория: &#39;</span> <span class="va">repo_url</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL пустого репозитория: &#39;</span> <span class="va">repo_url</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
 <p>Если <code>origin</code> уже существует, сначала проверьте
 <code>git remote -v</code>. Для осознанной замены адреса используйте
 <code>git remote set-url origin "$repo_url"</code>. Не запускайте
 <code>gh repo create</code>, если репозиторий уже создан этим
 способом.</p>
 <h2 id="обычная-работа">Обычная работа</h2>
-<div class="sourceCode" id="cb16"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/poisson.cpp tests/test_labs.cpp</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Уточнён критерий остановки&quot;</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/poisson.cpp tests/test_labs.cpp</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Уточнён критерий остановки&quot;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
 <p>Добавляйте фактически изменённые файлы. <code>git add</code> готовит
 снимок, <code>commit</code> сохраняет его локально, <code>push</code>
 отправляет коммиты на GitHub. Получить обновления перед началом
 работы:</p>
-<div class="sourceCode" id="cb17"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span></code></pre></div>
 <p>Если есть несохранённые изменения, сначала разберите
 <code>git status</code> и сохраните их коммитом. Не применяйте
 принудительную отправку ради устранения сообщения об ошибке.</p>
 <h2 id="изменения-в-отдельной-ветке">Изменения в отдельной ветке</h2>
-<div class="sourceCode" id="cb18"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> experiment/queue-size</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># изменить код или сценарий, затем проверить</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add cases/network/batches.case</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлен размер очереди в эксперимент&quot;</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin experiment/queue-size</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> experiment/queue-size</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># изменить код или сценарий, затем проверить</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add cases/network/batches.case</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Добавлен размер очереди в эксперимент&quot;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin experiment/queue-size</span></code></pre></div>
 <p>Вернуться в основную ветку и включить готовое изменение:</p>
-<div class="sourceCode" id="cb19"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge experiment/queue-size</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge experiment/queue-size</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
 <h2 id="новый-компьютер-и-просмотр-истории">Новый компьютер и просмотр
 истории</h2>
-<div class="sourceCode" id="cb20"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL репозитория: &#39;</span> <span class="va">repo_url</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> parallel-practicum</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-8</span></span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;URL репозитория: &#39;</span> <span class="va">repo_url</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="st">&quot;</span><span class="va">$repo_url</span><span class="st">&quot;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> parallel-practicum</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> ./lab check</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-8</span></span></code></pre></div>
 <p>В комплекте также есть <code>parallel-practicum.bundle</code>:
 автономная история, созданная при подготовке проекта. Её можно
 клонировать без сети:</p>
-<div class="sourceCode" id="cb21"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone /путь/к/parallel-practicum.bundle ~/projects/parallel-practicum</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone /путь/к/parallel-practicum.bundle ~/projects/parallel-practicum</span></code></pre></div>
 <p>После такого клонирования <code>origin</code> указывает на bundle.
 Для отправки на уже созданный GitHub замените адрес через
 <code>git remote set-url origin</code>. Если репозитория ещё нет,
 сначала переименуйте локальный remote, затем создайте новый
 репозиторий:</p>
-<div class="sourceCode" id="cb22"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin source-bundle</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin source-bundle</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create parallel-practicum <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span></code></pre></div>
 <h2 id="автоматические-проверки">Автоматические проверки</h2>
 <p>После push файл <code>.github/workflows/check.yml</code> запускает
 сборку и тесты на GitHub в release и sanitize. Результат виден во
