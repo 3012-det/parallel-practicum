@@ -44,7 +44,8 @@ PoissonResult solve_poisson(const PoissonOptions& o, const Observer& observe)
 {
     if (o.n < 1 || o.n > 4096 || o.threads < 1 || o.threads > 256 || o.max_iterations < 1 ||
         !std::isfinite(o.tolerance) || o.tolerance <= 0 ||
-        (o.method != "seq" && o.method != "async") ||
+        (o.method != "seq" && o.method != "async" && o.method != "block") ||
+        (o.method == "block" && (o.block_size < 1 || o.block_size > 4096)) ||
         (o.stop != "change" && o.stop != "residual") ||
         (o.problem != "saddle" && o.problem != "sine" && o.problem != "quadratic"))
         throw std::invalid_argument("неверные параметры задачи Пуассона");
@@ -93,6 +94,45 @@ PoissonResult solve_poisson(const PoissonOptions& o, const Observer& observe)
                     maximum = std::max(maximum, std::abs(old - at(i, j)));
                 }
         }
+        else if (o.method == "block")
+        {
+            const int b = o.block_size;
+            const int nb = (o.n + b - 1) / b;
+
+            // Блоки одной диагональной волны независимы.
+#pragma omp parallel num_threads(o.threads) reduction(max : maximum)
+            {
+                for (int wave = 0; wave < 2 * nb - 1; ++wave)
+                {
+                    const int first = std::max(0, wave - nb + 1);
+                    const int last = std::min(nb - 1, wave);
+
+#pragma omp for schedule(static)
+                    for (int bi = first; bi <= last; ++bi)
+                    {
+                        const int bj = wave - bi;
+                        const int i0 = bi * b + 1;
+                        const int j0 = bj * b + 1;
+                        const int i1 = std::min(o.n, i0 + b - 1);
+                        const int j1 = std::min(o.n, j0 + b - 1);
+
+                        for (int i = i0; i <= i1; ++i)
+                            for (int j = j0; j <= j1; ++j)
+                            {
+                                const double old = at(i, j);
+                                at(i, j) = 0.25 *
+                                    (at(i - 1, j) + at(i + 1, j) +
+                                     at(i, j - 1) + at(i, j + 1) -
+                                     h2 * f[static_cast<std::size_t>(i) *
+                                            width + j]);
+                                maximum = std::max(
+                                    maximum, std::abs(old - at(i, j)));
+                            }
+                    }
+                    // Неявный барьер перед следующей волной.
+                }
+            }
+        }
         else
         {
 #pragma omp parallel for num_threads(o.threads) schedule(static)
@@ -116,7 +156,7 @@ PoissonResult solve_poisson(const PoissonOptions& o, const Observer& observe)
         }
         r.iterations = iteration;
         r.change = maximum;
-        // Проверка невязки входит в измеряемое время обеих версий.
+        // Проверка невязки входит в измеряемое время всех версий.
         r.residual = residual();
         r.converged = (o.stop == "residual" ? r.residual : r.change) <= o.tolerance;
         if (r.converged)

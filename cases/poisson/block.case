@@ -1,0 +1,7 @@
+n=32,64
+threads=1,2,4
+repeats=3
+stop=residual
+tolerance=1e-4
+problem=saddle
+block_size=8

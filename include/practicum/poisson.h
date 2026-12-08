@@ -9,6 +9,7 @@ struct PoissonOptions
     double tolerance = 1e-4;
     std::string method = "seq", problem = "saddle", stop = "residual";
     unsigned seed = 2026;
+    int block_size = 16;
 };
 struct PoissonResult
 {
@@ -18,6 +19,6 @@ struct PoissonResult
     std::vector<double> grid;
 };
 
-// seq — алгоритм 6.1; async — 6.3 с атомарным доступом к сетке.
+// seq — 6.1; async — 6.3; block — блочно-волновой 6.6.
 PoissonResult solve_poisson(const PoissonOptions& options, const Observer& observe = {});
 } // namespace practicum

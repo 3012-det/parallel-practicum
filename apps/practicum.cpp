@@ -31,7 +31,7 @@ std::ofstream csv_file(const fs::path& path)
 
 void poisson(const Config& c, const fs::path& dir, bool bench, const Observer& observer)
 {
-    c.allow({"n", "threads", "repeats", "tolerance", "problem", "stop", "max_iterations", "seed"});
+    c.allow({"n", "threads", "repeats", "tolerance", "problem", "stop", "max_iterations", "seed", "block_size"});
     const auto sizes = c.integers("n", {32});
     const auto threads = c.integers("threads", {1, 4});
     positive_list(sizes, 4096);
@@ -45,13 +45,21 @@ void poisson(const Config& c, const fs::path& dir, bool bench, const Observer& o
     for (const int n : sizes)
     {
         double baseline = 0;
-        for (const std::string method : {"seq", "async"})
+        std::vector<std::string> methods{"seq", "async"};
+        const int block_size = c.integer("block_size", 0);
+        if (block_size < 0 || block_size > 4096)
+            throw std::invalid_argument("неверный размер блока");
+        if (block_size > 0)
+            methods.push_back("block");
+        for (const std::string& method : methods)
             for (const int p : (method == "seq" ? std::vector<int>{1} : threads))
             {
                 PoissonOptions o;
                 o.n = n;
                 o.threads = p;
                 o.method = method;
+                if (block_size > 0)
+                    o.block_size = block_size;
                 o.problem = c.text("problem", "saddle");
                 o.stop = c.text("stop", "residual");
                 o.tolerance = c.number("tolerance", 1e-4);

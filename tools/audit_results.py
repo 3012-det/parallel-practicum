@@ -80,6 +80,9 @@ def audit(root, project):
                 expected = [(n, "seq", 1, r) for n in integers(c, "n") for r in repeats]
                 expected += [(n, "async", p, r) for n in integers(c, "n")
                              for p in integers(c, "threads") for r in repeats]
+                if int(c.get('block_size', '0')) > 0:
+                    expected += [(n, 'block', p, r) for n in integers(c, 'n')
+                                 for p in integers(c, 'threads') for r in repeats]
                 complete([(int(r["n"]), r["method"], int(r["threads"]), int(r["run"]))
                           for r in rows], expected, name)
                 for r in rows:

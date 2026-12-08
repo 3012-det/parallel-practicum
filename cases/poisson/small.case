@@ -4,3 +4,4 @@ repeats=1
 stop=residual
 tolerance=1e-4
 problem=saddle
+block_size=8

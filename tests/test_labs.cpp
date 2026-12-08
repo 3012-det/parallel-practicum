@@ -62,7 +62,7 @@ TEST_CASE("отмена разблокирует ожидающего произ
 TEST_CASE("Пуассон проверен по двум точным решениям и ненулевой правой части")
 {
     for (const auto problem : {"saddle", "quadratic"})
-        for (const auto method : {"seq", "async"})
+        for (const auto method : {"seq", "async", "block"})
             for (const int threads : {1, 4})
             {
                 PoissonOptions o;
@@ -106,6 +106,34 @@ TEST_CASE("предел проходов и неверные параметры 
     CHECK_FALSE(solve_poisson(o).converged);
     o.n = 0;
     CHECK_THROWS_AS(solve_poisson(o), std::invalid_argument);
+}
+
+TEST_CASE("блочная волна 6.6 воспроизводит последовательный обход 6.1")
+{
+    for (const auto problem : {"saddle", "quadratic", "sine"})
+        for (const int n : {1, 13, 24})
+            for (const int b : {1, 5, 8, 16})
+                for (const int p : {1, 2, 4})
+                {
+                    PoissonOptions o;
+                    o.n = n;
+                    o.problem = problem;
+                    o.max_iterations = 7;
+                    o.tolerance = 1e-14;
+                    o.method = "seq";
+                    const auto seq = solve_poisson(o);
+                    o.method = "block";
+                    o.block_size = b;
+                    o.threads = p;
+                    const auto block = solve_poisson(o);
+                    CHECK(block.iterations == seq.iterations);
+                    REQUIRE(block.grid.size() == seq.grid.size());
+                    for (std::size_t k = 0; k < seq.grid.size(); ++k)
+                        CHECK(block.grid[k] ==
+                              doctest::Approx(seq.grid[k]).epsilon(1e-12));
+                    CHECK(block.change == doctest::Approx(seq.change));
+                    CHECK(block.residual == doctest::Approx(seq.residual));
+                }
 }
 
 static std::vector<std::vector<std::int64_t>> floyd(const Graph& g)
